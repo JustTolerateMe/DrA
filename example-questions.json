@@ -1,0 +1,84 @@
+{
+    "questions": [
+        {
+            "question_id": "PH001",
+            "subject": "Physiology",
+            "subtopic": "Renal Physiology",
+            "cognitive_level": "Conceptual",
+            "difficulty": 3,
+            "type": "MCQ",
+            "question": "Which portion of the nephron is the primary site for glucose reabsorption?",
+            "options": [
+                "Proximal convoluted tubule",
+                "Loop of Henle",
+                "Distal convoluted tubule",
+                "Collecting duct"
+            ],
+            "correct_answer": "A",
+            "explanation": "Nearly 100% of filtered glucose is reabsorbed in the proximal convoluted tubule via SGLT2 and SGLT1 symporters under normal physiological conditions."
+        },
+        {
+            "question_id": "CL001",
+            "subject": "Cardiology",
+            "subtopic": "Heart Failure",
+            "cognitive_level": "Clinical",
+            "difficulty": 4,
+            "type": "Case-MCQ",
+            "question": "A 65-year-old male presents with exertional dyspnea, orthopnea, and bilateral pedal edema. Physical exam reveals an S3 gallop and jugular venous distension. Which medication is first-line for improving long-term survival in this patient?",
+            "options": [
+                "Furosemide",
+                "Lisinopril",
+                "Digoxin",
+                "Amlodipine"
+            ],
+            "correct_answer": "B",
+            "explanation": "ACE inhibitors like Lisinopril have been shown to reduce mortality and morbidity in patients with heart failure and reduced ejection fraction by preventing adverse cardiac remodeling."
+        },
+        {
+            "question_id": "AN001",
+            "subject": "Anatomy",
+            "subtopic": "Upper Limb",
+            "cognitive_level": "Recall",
+            "difficulty": 2,
+            "type": "Short Answer",
+            "question": "Which nerve is most commonly injured in a fracture of the surgical neck of the humerus?",
+            "options": null,
+            "correct_answer": "Axillary nerve",
+            "explanation": "The axillary nerve and posterior circumflex humeral artery travel through the quadrangular space, which is closely related to the surgical neck of the humerus."
+        },
+        {
+            "question_id": "IM001",
+            "subject": "Immunology",
+            "subtopic": "Hypersensitivity",
+            "cognitive_level": "Application",
+            "difficulty": 3,
+            "type": "MCQ",
+            "question": "A patient skin prick test results in immediate wheal and flare. Which mediator is primarily responsible for the rapid onset of these symptoms?",
+            "options": [
+                "Histamine",
+                "Leukotrienes",
+                "Cytokines",
+                "Prostaglandins"
+            ],
+            "correct_answer": "A",
+            "explanation": "Type I hypersensitivity involves IgE-mediated mast cell degranulation. Histamine is pre-stored in granules and released immediately, causing vasodilation and increased permeability."
+        },
+        {
+            "question_id": "PH002",
+            "subject": "Pharmacology",
+            "subtopic": "Autonomic Nervous System",
+            "cognitive_level": "Conceptual",
+            "difficulty": 4,
+            "type": "MCQ",
+            "question": "Competitive inhibition of an enzyme increases the apparent Km while leaving Vmax unchanged. How can this inhibition be overcome?",
+            "options": [
+                "Increasing substrate concentration",
+                "Decreasing enzyme concentration",
+                "Adding an allosteric activator",
+                "Irreversibly binding the inhibitor"
+            ],
+            "correct_answer": "A",
+            "explanation": "Because competitive inhibitors compete with the substrate for the same active site, increasing the substrate concentration can displace the inhibitor and reach the original Vmax."
+        }
+    ]
+}

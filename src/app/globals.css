@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f8faf9;
+  --card: #ffffff;
+  --primary: #7d9a8e;
+  --accent: #9a8eb5;
+  --text: #2d3330;
+  --success: #4caf50;
+  --danger: #f44336;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-primary: var(--primary);
+  --color-accent: var(--accent);
+  --color-text: var(--text);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  min-height: 100vh;
+}
+
+/* Admin page resets */
+body.admin-page {
+  background-color: #f3f4f6 !important;
+  color: #1f2937 !important;
+  font-family: monospace !important;
+}
+
+.admin-page h1,
+.admin-page h2,
+.admin-page h3 {
+  color: #111827 !important;
+}
+
+.admin-page button {
+  background-color: #374151 !important;
+  color: white !important;
+  padding: 0.5rem 1rem !important;
+  border-radius: 0.25rem !important;
+}
+
+/* Standardize dropdowns for all themes */
+select {
+  background-color: var(--bg);
+  color: var(--text);
+  border-color: var(--primary);
+}
+
+/* Force options to be readable if browser allows */
+select option {
+  background-color: var(--card) !important;
+  color: var(--text) !important;
+}
+
+/* Fallback for browsers that don't style options well: 
+   ensure the select background itself isn't transparently white */
+select:focus {
+  background-color: var(--bg);
+}
+
+/* Glassmorphism helpers */
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Scrollbar polish */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 4px;
+  opacity: 0.5;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* Tooltip and dropdown consistency */
+[role="tooltip"] {
+  background-color: var(--card) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--primary) !important;
+}
