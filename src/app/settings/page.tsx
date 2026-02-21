@@ -82,18 +82,27 @@ export default function SettingsPage() {
                 <h2 className="text-xl font-black text-danger uppercase tracking-widest mb-4">Danger Zone</h2>
                 <p className="text-text/60 mb-8 font-medium italic">Resetting your data will permanently remove all attempts, bookmarks, and review schedules. This cannot be undone.</p>
                 <button
-                    onClick={async () => {
+                    onClick={async (e) => {
                         if (confirm('Are you absolutely sure? This will PERMANENTLY delete your entire study history, bookmarks, and spaced repetition data.')) {
+                            const btn = e.currentTarget;
+                            const originalText = btn.innerText;
+                            btn.disabled = true;
+                            btn.innerText = 'PURGING CLINICAL RECORDS...';
+
                             try {
                                 await quizService.resetAllData();
-                                alert('All user data has been reset.');
-                                window.location.reload();
+                                // Small delay to ensure DB propagation
+                                await new Promise(resolve => setTimeout(resolve, 800));
+                                alert('Clinical progress has been reset to zero baseline.');
+                                window.location.href = '/?reset=true';
                             } catch (err: any) {
-                                alert('Error resetting data: ' + err.message);
+                                alert('Sync Error: ' + err.message);
+                                btn.disabled = false;
+                                btn.innerText = originalText;
                             }
                         }
                     }}
-                    className="px-8 py-4 bg-danger text-white rounded-2xl font-black text-sm uppercase tracking-widest shadow-xl shadow-danger/20 hover:scale-105 active:scale-95 transition-all"
+                    className="px-8 py-4 bg-danger text-white rounded-2xl font-black text-sm uppercase tracking-widest shadow-xl shadow-danger/20 hover:scale-105 active:scale-95 disabled:opacity-50 disabled:scale-100 transition-all"
                 >
                     Reset All My Data
                 </button>

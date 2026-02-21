@@ -6,18 +6,22 @@ import {
   AccuracyByDifficultyChart,
   ConfidenceVsAccuracyChart
 } from '@/components/Charts';
-import { Stethoscope, ArrowRight, Brain, Filter } from 'lucide-react';
+import { Stethoscope, ArrowRight, Brain, Filter, BarChart3 } from 'lucide-react';
 import Link from 'next/link';
+
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
 
 export default async function DashboardPage() {
   const stats = await analyticsService.getDashboardStats();
+  const hasData = stats.totalSolved > 0;
 
   return (
-    <div className="p-10 max-w-7xl mx-auto">
+    <div className="p-10 max-w-7xl mx-auto pb-32">
       <header className="mb-12 flex justify-between items-end">
         <div>
           <h1 className="text-4xl font-black text-text mb-2">Welcome Back, Doctor</h1>
-          <p className="text-text/60 font-medium">Here's your performance overview for today.</p>
+          <p className="text-text/60 font-medium italic">Here's your clinical performance overview.</p>
         </div>
         <div className="flex gap-4">
           <Link
@@ -31,13 +35,31 @@ export default async function DashboardPage() {
 
       <DashboardStatsDisplay stats={stats} />
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-12">
-        <AccuracyBySubjectChart data={stats.accuracyBySubject} />
-        <AccuracyByDifficultyChart data={stats.accuracyByDifficulty} />
-        <div className="lg:col-span-2">
-          <ConfidenceVsAccuracyChart data={stats.confidenceVsAccuracy} />
+      {!hasData ? (
+        <div className="mt-12 bg-card/50 border-2 border-dashed border-primary/10 rounded-[40px] p-20 flex flex-col items-center text-center">
+          <div className="w-20 h-20 bg-primary/10 rounded-3xl flex items-center justify-center mb-6">
+            <BarChart3 className="w-10 h-10 text-primary opacity-40" />
+          </div>
+          <h2 className="text-2xl font-black text-text mb-2">Clinical Data Baseline</h2>
+          <p className="text-text/60 max-w-md font-medium italic">
+            Your performance metrics will populate here once you begin your clinical practice sessions.
+          </p>
+          <Link
+            href="/practice"
+            className="mt-8 text-primary font-black uppercase tracking-widest text-sm hover:underline"
+          >
+            Begin First Session →
+          </Link>
         </div>
-      </div>
+      ) : (
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-12">
+          <AccuracyBySubjectChart data={stats.accuracyBySubject} />
+          <AccuracyByDifficultyChart data={stats.accuracyByDifficulty} />
+          <div className="lg:col-span-2">
+            <ConfidenceVsAccuracyChart data={stats.confidenceVsAccuracy} />
+          </div>
+        </div>
+      )}
 
       <section className="mt-16 bg-accent/5 rounded-[40px] p-10 border border-accent/10 relative overflow-hidden">
         <div className="relative z-10">
